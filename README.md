@@ -21,6 +21,20 @@ modules/identity/    Roles y políticas IAM
 docker-compose.yml   LocalStack, PostgreSQL y Flink
 PLAN_OUTPUT.md       Evidencia del despliegue
 ```
+## Convención de nombres
+
+Los recursos usan el formato `pulso-<entorno>-<recurso>`. El prefijo se define en `environments/dev/main.tf` y se entrega a los módulos.
+
+Ejemplos: `pulso-dev-vpc`, `pulso-dev-s3-endpoint`, `pulso-dev-processing-role`, `pulso-dev-audit-role`.
+
+Excepciones: el backend usa `tf-state-dev` y `tf-lock-dev`; el bucket de datos es `pulso-lakehouse-dev` y se define en `terraform.tfvars`.
+
+## Por qué esta separación
+
+- Los módulos separan responsabilidades: red (`network`) y permisos (`identity`).
+- Cada entorno tiene sus valores y su state, y reutiliza los mismos módulos.
+- Un único `main.tf` sería más difícil de revisar, mantener y repetir en `prod`.
+- Se usa `providers.tf`, nombre habitual en Terraform, dentro de `environments/dev` porque desde ahí se ejecuta el entorno.
 
 ## 1. Levantar el entorno
 

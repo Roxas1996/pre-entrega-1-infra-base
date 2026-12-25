@@ -27,3 +27,13 @@ output "audit_role_arn" {
   description = "ARN del rol de auditoria"
   value       = module.identity.audit_role_arn
 }
+
+output "kinesis_stream_name" {
+  description = "Nombre del stream de ingesta"
+  value       = module.kinesis.stream_name
+}
+
+output "firehose_name" {
+  description = "Nombre del delivery stream de Firehose"
+  value       = module.kinesis.firehose_name
+}

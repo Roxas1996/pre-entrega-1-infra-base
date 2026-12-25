@@ -38,3 +38,8 @@ variable "allowed_prefix" {
   description = "Carpeta permitida dentro del bucket de datos"
   type        = string
 }
+
+variable "kinesis_shard_count" {
+  description = "Cantidad de shards del stream de ingesta"
+  type        = number
+}

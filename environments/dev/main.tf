@@ -27,3 +27,11 @@ module "identity" {
   allowed_prefix     = var.allowed_prefix
   audit_bucket_names = [var.state_bucket_name, module.data_lake.bucket_name]
 }
+
+module "kinesis" {
+  source = "../../modules/kinesis"
+
+  name_prefix     = local.name_prefix
+  shard_count     = var.kinesis_shard_count
+  data_bucket_arn = module.data_lake.bucket_arn
+}

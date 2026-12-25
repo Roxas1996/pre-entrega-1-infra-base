@@ -7,6 +7,7 @@ private_subnets = {
   "us-east-1b" = "10.20.2.0/24"
 }
 
-state_bucket_name = "tf-state-dev"
-data_bucket_name  = "pulso-lakehouse-dev"
-allowed_prefix    = "streaming/"
+state_bucket_name   = "tf-state-dev"
+data_bucket_name    = "pulso-lakehouse-dev"
+allowed_prefix      = "streaming/"
+kinesis_shard_count = 2
